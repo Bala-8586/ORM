@@ -32,11 +32,29 @@ Execute Django admin using localhost and create details for 10 entries
 
 ## PROGRAM
 
+```
+from django.contrib import admin
+from .models import Car, CarAdmin
+
+admin.site.register(Car, CarAdmin)
+```
+```
+from django.db import models
+from django.contrib import admin
+
+class Car(models.Model):
+    name = models.CharField(max_length=100)
+    model = models.CharField(max_length=100)
+    year = models.IntegerField()
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+
+class CarAdmin(admin.ModelAdmin):
+    list_display = ('name', 'model', 'year', 'price')
+```
 
 
 ## OUTPUT
-
-
+<img width="1467" height="946" alt="Screenshot 2026-12-11 175230" src="https://github.com/user-attachments/assets/383d9827-fea3-4434-b7ac-f62421b95808" />
 
 ## RESULT
 Thus the program for creating vehicle service Database using ORM hss been executed successfully.
